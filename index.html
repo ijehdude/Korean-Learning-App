@@ -2,195 +2,23 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Korean Travel Essentials</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Malmun: open up in Korean</title>
+  <meta name="description" content="A complete Korean course: Hangul, 48 lessons, real conversations, smart reviews, speaking practice and a reader that explains any Korean text. Free, offline, no account.">
+  <meta name="theme-color" content="#f4f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1220" media="(prefers-color-scheme: dark)">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="preload" href="fonts/display-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/sans-400-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="modulepreload" href="js/main.js">
+  <link rel="modulepreload" href="content/index.js">
 </head>
 <body>
-  <div id="app">
-
-    <!-- DIFFICULTY SELECTION SCREEN -->
-    <div id="screen-difficulty" class="screen active">
-      <div class="diff-wrap">
-        <div class="home-title">한국어</div>
-        <div class="home-subtitle">Korean Travel Essentials</div>
-        <div class="diff-prompt">Choose your learning level</div>
-        <div class="diff-options">
-
-          <button class="diff-card" onclick="selectDifficulty('easy')">
-            <div class="diff-emoji">🌱</div>
-            <div class="diff-name">Easy</div>
-            <div class="diff-desc">Single words only</div>
-            <div class="diff-tags">
-              <span>Nouns</span><span>Adjectives</span><span>Key expressions</span>
-            </div>
-          </button>
-
-          <button class="diff-card diff-recommended" onclick="selectDifficulty('intermediate')">
-            <div class="diff-rec-label">RECOMMENDED</div>
-            <div class="diff-emoji">🌿</div>
-            <div class="diff-name">Intermediate</div>
-            <div class="diff-desc">Words + short phrases</div>
-            <div class="diff-tags">
-              <span>Words</span><span>2–3 word phrases</span>
-            </div>
-          </button>
-
-          <button class="diff-card" onclick="selectDifficulty('advanced')">
-            <div class="diff-emoji">🌳</div>
-            <div class="diff-name">Advanced</div>
-            <div class="diff-desc">Full experience</div>
-            <div class="diff-tags">
-              <span>Words</span><span>Phrases</span><span>Full sentences</span>
-            </div>
-          </button>
-
-        </div>
-        <div class="diff-footer">You can change this anytime from the home screen</div>
-      </div>
-    </div>
-
-    <!-- HOME SCREEN -->
-    <div id="screen-home" class="screen">
-      <div class="home-header">
-        <div class="home-title">한국어</div>
-        <div class="home-subtitle">Korean Travel Essentials</div>
-        <div class="home-tagline">Learn Korean for Jeju &amp; Seoul</div>
-        <button class="diff-mode-btn" id="diff-mode-btn" onclick="showDifficulty()"></button>
-        <div class="stats-row">
-          <div class="stat-item">
-            <div class="stat-value" id="stat-points">0</div>
-            <div class="stat-label">POINTS</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" id="stat-streak">0🔥</div>
-            <div class="stat-label">STREAK</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value" id="stat-complete">0%</div>
-            <div class="stat-label">COMPLETE</div>
-          </div>
-        </div>
-      </div>
-      <div class="module-grid" id="module-grid"></div>
-    </div>
-
-    <!-- MODULE DETAIL SCREEN -->
-    <div id="screen-module" class="screen">
-      <div class="screen-header">
-        <button class="back-btn" onclick="showHome()">← Back</button>
-        <div class="screen-title" id="module-detail-title"></div>
-      </div>
-      <div class="screen-body">
-        <div class="module-hero" id="module-hero"></div>
-        <div class="module-desc" id="module-desc"></div>
-        <div id="level-cards"></div>
-      </div>
-    </div>
-
-    <!-- FLASHCARD SCREEN -->
-    <div id="screen-flashcard" class="screen">
-      <div class="screen-header">
-        <button class="back-btn" onclick="showModule(currentModuleId)">← Back</button>
-        <div class="screen-title" id="fc-module-title"></div>
-      </div>
-      <div class="fc-progress-bar-wrap">
-        <div class="fc-progress-bar" id="fc-progress-bar"></div>
-      </div>
-      <div class="fc-counter" id="fc-counter">1 / 10</div>
-      <div class="fc-scene" id="fc-scene">
-        <div class="fc-card" id="fc-card">
-          <div class="fc-front">
-            <div class="fc-korean" id="fc-korean"></div>
-            <button class="fc-speak-btn" id="fc-speak-btn" onclick="event.stopPropagation();speakCurrent()">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 9H7L12 4V20L7 15H3V9Z" fill="currentColor"/>
-                <path d="M16 8.5C17.333 9.667 17.333 14.333 16 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M19 6C21.667 8.333 21.667 15.667 19 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </button>
-            <div class="fc-romanization" id="fc-romanization"></div>
-            <div class="fc-hint">Tap card to reveal</div>
-          </div>
-          <div class="fc-back">
-            <div class="fc-speak-btn-back" onclick="event.stopPropagation();speakCurrent()">
-              <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M3 9H7L12 4V20L7 15H3V9Z" fill="currentColor"/>
-                <path d="M16 8.5C17.333 9.667 17.333 14.333 16 15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-                <path d="M19 6C21.667 8.333 21.667 15.667 19 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </div>
-            <div class="fc-korean-sm" id="fc-korean-sm"></div>
-            <div class="fc-english" id="fc-english"></div>
-            <div class="fc-tip" id="fc-tip"></div>
-          </div>
-        </div>
-      </div>
-      <div class="soundout-panel" id="soundout-panel" style="display:none">
-        <div class="soundout-label">SOUND IT OUT</div>
-        <div class="soundout-breakdown" id="soundout-breakdown"></div>
-      </div>
-      <div class="fc-actions">
-        <button class="btn-know" onclick="markCard('know')">✓ I know this</button>
-        <button class="btn-learning" onclick="markCard('learning')">↻ Still learning</button>
-      </div>
-      <div class="fc-nav">
-        <button class="btn-nav" onclick="prevCard()">‹ Prev</button>
-        <button class="btn-nav" onclick="nextCard()">Next ›</button>
-      </div>
-    </div>
-
-    <!-- QUIZ SCREEN -->
-    <div id="screen-quiz" class="screen">
-      <div class="screen-header">
-        <button class="back-btn" onclick="showModule(currentModuleId)">← Back</button>
-        <div class="screen-title" id="quiz-module-title"></div>
-        <div class="quiz-score-display" id="quiz-score-display">0/10</div>
-      </div>
-      <div class="quiz-progress-bar-wrap">
-        <div class="quiz-progress-bar" id="quiz-progress-bar"></div>
-      </div>
-      <div class="screen-body" id="quiz-body"></div>
-    </div>
-
-    <!-- PROGRESS SCREEN -->
-    <div id="screen-progress" class="screen">
-      <div class="screen-header no-back">
-        <div class="screen-title">My Progress</div>
-      </div>
-      <div class="screen-body">
-        <div class="progress-stats">
-          <div class="prog-stat"><span id="prog-points">0</span><label>Points</label></div>
-          <div class="prog-stat"><span id="prog-streak">0</span><label>Day Streak</label></div>
-          <div class="prog-stat"><span id="prog-modules">0/7</span><label>Modules</label></div>
-        </div>
-        <div class="section-title">Badges</div>
-        <div class="badge-grid" id="badge-grid"></div>
-        <div class="section-title">14-Day Study Plan</div>
-        <div class="study-plan" id="study-plan"></div>
-      </div>
-    </div>
-
-  </div><!-- /app -->
-
-  <!-- BOTTOM NAV -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" id="nav-home" onclick="showHome(); setNav('home')">
-      <span>🏠</span><span>Home</span>
-    </button>
-    <button class="nav-btn" id="nav-flashcards" onclick="showLastFlashcard(); setNav('flashcards')">
-      <span>🃏</span><span>Cards</span>
-    </button>
-    <button class="nav-btn" id="nav-quiz" onclick="showLastQuiz(); setNav('quiz')">
-      <span>📝</span><span>Quiz</span>
-    </button>
-    <button class="nav-btn" id="nav-progress" onclick="showProgress(); setNav('progress')">
-      <span>📊</span><span>Progress</span>
-    </button>
-  </nav>
-
-  <script src="app.js"></script>
+  <div id="app"><noscript><p style="padding:24px">This app needs JavaScript turned on.</p></noscript></div>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
